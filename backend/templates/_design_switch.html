@@ -3,7 +3,7 @@
 <form class="ds" method="POST" action="{{ url_for('set_theme') }}">
   <input type="hidden" name="next" value="{{ request.full_path.rstrip('?') }}" />
   <label class="ds-label" for="ds-select">Design</label>
-  <select class="ds-select" id="ds-select" name="theme" onchange="this.form.submit()">
+  <select class="ds-select" id="ds-select" name="theme" data-autosubmit>
     {% for key, label in themes.items() %}
     <option value="{{ key }}" {% if key == theme %}selected{% endif %}>{{ label }}</option>
     {% endfor %}
