@@ -31,7 +31,7 @@
       <div class="admin-actions">
         <button class="btn btn-small" type="submit">Save</button>
         <a class="btn btn-small btn-danger" href="{{ url_for('delete_p', id=product.id) }}"
-          onclick="return confirm('Delete {{ product.order | e }}?')">Delete</a>
+          data-confirm="Delete {{ product.order }}?">Delete</a>
         <span class="muted">#{{ product.id }}</span>
       </div>
     </form>

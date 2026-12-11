@@ -29,7 +29,7 @@
   <form action="{{ url_for('handle_category_product') }}" method="post" enctype="multipart/form-data">
     <label for="playerselect">Choose a category:</label>
 
-    <select onchange="this.form.submit()" id="playerselect" name="category" class="player-dropdown">
+    <select data-autosubmit id="playerselect" name="category" class="player-dropdown">
       <option value="">--Choose an filter--</option>
       {% for option in category %}
       <option value="{{ option}}">{{ option}}</option>
@@ -38,7 +38,7 @@
   </form>
   <form action="{{ url_for('handle_category_product') }}" method="post" enctype="multipart/form-data">
     <label for="filterPrice">Choose a price filter:</label>
-    <select onchange="this.form.submit()" id="filterPrice" name="category" class="player-dropdown">
+    <select data-autosubmit id="filterPrice" name="category" class="player-dropdown">
       <option value="">--Choose an price filter--</option>
       <option value="none,{{sel}}">
         none

@@ -35,7 +35,7 @@
           <form method="POST" action="{{ url_for('set_currency') }}">
             <input type="hidden" name="next" value="{{ request.full_path.rstrip('?') }}" />
             <label class="sr" for="currency">Currency</label>
-            <select id="currency" name="currency" onchange="this.form.submit()">
+            <select id="currency" name="currency" data-autosubmit>
               {% for code in currencies %}
               <option value="{{ code }}" {% if code == currency %}selected{% endif %}>{{ code }}</option>
               {% endfor %}
@@ -110,33 +110,6 @@
       </div>
     </footer>
     {% include '_design_switch.html' %}
-    <script>
-      // False urgency (a trick on purpose): every countdown starts over when it reaches zero
-      document.querySelectorAll(".countdown").forEach((el) => {
-        const start = Number(el.dataset.seconds) || 299;
-        let left = start;
-        setInterval(() => {
-          left = left > 0 ? left - 1 : start;
-          el.textContent = String(Math.floor(left / 60)).padStart(2, "0") + ":" + String(left % 60).padStart(2, "0");
-        }, 1000);
-      });
-      // Reveal the tricks: number each trick on the page and list only those in the panel
-      if (document.body.classList.contains("reveal")) {
-        const order = [];
-        document.querySelectorAll("main [data-trick]").forEach((el) => {
-          const key = el.dataset.trick;
-          if (!order.includes(key)) order.push(key);
-          const tag = document.createElement("span");
-          tag.className = "trick-tag";
-          tag.textContent = order.indexOf(key) + 1;
-          tag.setAttribute("aria-hidden", "true");
-          el.appendChild(tag);
-        });
-        const list = document.querySelector(".trick-list");
-        list.querySelectorAll("li").forEach((li) => { li.hidden = !order.includes(li.dataset.key); });
-        order.forEach((key) => list.appendChild(list.querySelector('li[data-key="' + key + '"]')));
-        document.querySelector(".trick-none").hidden = order.length > 0;
-      }
-    </script>
+    <script src="{{ url_for('static', filename='site.js') }}" defer></script>
   </body>
 </html>
