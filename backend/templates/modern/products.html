@@ -12,7 +12,7 @@
 <div class="filters">
   <form action="{{ url_for('handle_category_product') }}" method="post">
     <label class="sr" for="category">Category</label>
-    <select id="category" name="category" onchange="this.form.submit()">
+    <select id="category" name="category" data-autosubmit>
       <option value="">Category: any</option>
       {% for option in category %}
       <option value="{{ option }}" {% if option == sel %}selected{% endif %}>{{ option }}</option>
@@ -21,7 +21,7 @@
   </form>
   <form action="{{ url_for('handle_category_product') }}" method="post">
     <label class="sr" for="price-order">Price order</label>
-    <select id="price-order" name="category" onchange="this.form.submit()">
+    <select id="price-order" name="category" data-autosubmit>
       <option value="">Price: any order</option>
       <option value="none,{{ sel }}">No order</option>
       <option value="a-z,{{ sel }}">Cheapest first</option>

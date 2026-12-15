@@ -32,39 +32,7 @@
   <ul class="check-list" id="check-list" aria-live="polite"></ul>
 </section>
 
-<script>
-  // Live: new numbers every 10 seconds without reloading the page
-  async function refresh() {
-    const data = await fetch("{{ url_for('status_json') }}").then((r) => r.json()).catch(() => null);
-    if (!data) return;
-    document.getElementById("checked").textContent = "Checked " + data.checked + " UTC.";
-    for (const s of data.services) {
-      const card = document.querySelector('[data-service="' + s.name + '"]');
-      if (!card) continue;
-      card.classList.toggle("is-up", s.up);
-      card.classList.toggle("is-down", !s.up);
-      card.querySelector(".status-pill").textContent = s.up ? "Up" : "Down";
-      card.querySelector(".ms").textContent = s.ms ?? "–";
-      card.querySelector(".uptime").textContent = s.uptime ?? "–";
-      card.querySelector(".samples").textContent = s.samples;
-      card.querySelector("polyline").setAttribute("points", s.points);
-    }
-  }
-  setInterval(refresh, 10000);
-
-  document.getElementById("run-checks").addEventListener("click", async (event) => {
-    const button = event.currentTarget, list = document.getElementById("check-list");
-    button.disabled = true;
-    list.innerHTML = "<li>Running…</li>";
-    const data = await fetch("{{ url_for('status_checks') }}").then((r) => r.json()).catch(() => null);
-    list.innerHTML = "";
-    for (const c of (data ? data.checks : [{ name: "The checks", ok: false, detail: "no answer", ms: 0 }])) {
-      const li = document.createElement("li");
-      li.className = c.ok ? "check-ok" : "check-fail";
-      li.textContent = (c.ok ? "✓ " : "✗ ") + c.name + " — " + c.detail + " (" + c.ms + " ms)";
-      list.appendChild(li);
-    }
-    button.disabled = false;
-  });
-</script>
+<script src="{{ url_for('static', filename='server-status.js') }}" defer
+  data-status-url="{{ url_for('status_json') }}"
+  data-checks-url="{{ url_for('status_checks') }}"></script>
 {% endblock %}
